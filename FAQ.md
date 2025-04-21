@@ -1,5 +1,3 @@
-## 🔎 FAQ
-
 * Something is missing? Please let me know.
 
 ---
