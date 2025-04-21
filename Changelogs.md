@@ -1,5 +1,3 @@
-## 📦 Changelogs
-
 ## [v3.4.1](https://github.com/Ganyu-Studios/stelle-music/releases/tag/v3.4.1) - 2025-01-06
 ### What's changed
 * Le pire c'est toi et moi by [@MARCROCK22](https://github.com/MARCROCK22) in [#36](https://github.com/Ganyu-Studios/stelle-music/pull/36)
