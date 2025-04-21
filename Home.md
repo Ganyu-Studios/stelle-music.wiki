@@ -24,4 +24,4 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-clie
 * 📦 [Lavalink node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node)
 * 📦 [Frequently Asked Questions](https://github.com/Ganyu-Studios/stelle-music/wiki/FAQ)
 * 📦 [Changelogs](https://github.com/Ganyu-Studios/stelle-music/wiki/Changelogs)
-* 📦 [Workers](https://github.com/Ganyu-Studios/stelle-music/wiki/Changelogs)
+* 📦 [Workers](https://github.com/Ganyu-Studios/stelle-music/wiki/Workers)
