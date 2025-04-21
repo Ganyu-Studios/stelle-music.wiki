@@ -1,5 +1,3 @@
-## ⚙️ Installation
-
 * Trying to run Stelle? Here are a few brief steps.
 * Also make sure you have the minimum requirements.
 
