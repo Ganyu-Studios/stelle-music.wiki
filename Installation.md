@@ -23,7 +23,7 @@ pnpm i
 
 1. Copy the `.env.example` file. (located in the root of the project)
 2. Rename the file to: `.env`.
-3. Fill the required variables. ([available variables](/.env.example))
+3. Fill the required variables. ([available variables](https://github.com/Ganyu-Studios/stelle-music/blob/main/.env.example))
 
 ###  📋 Database
 * Stelle uses Prisma ORM to manage the database.
@@ -32,11 +32,11 @@ When prisma is installed the first time (or update prisma) prisma needs to gener
 
 1. Run `pnpm generate` to generate the types
 
-This also applies when you make changes in the [schema](/prisma/schema.prisma), you need to generate the new types.
+This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma), you need to generate the new types.
 
 > [!NOTE]
 > You can execute also `pnpm prisma db push` to synchronize the database.<br/>
-> This needs to be executed when you make changes in the [schema](/prisma/schema.prisma) (It's not mandatory, but I recommend it.)
+> This needs to be executed when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma) (It's not mandatory, but I recommend it.)
 
 > [!IMPORTANT]
 > You need to follow the `DATABASE_URL` example url format.<br/>
@@ -45,7 +45,7 @@ This also applies when you make changes in the [schema](/prisma/schema.prisma), 
 ###  📋 Configuration
 * Stelle has a configuration to save a specific data.
 
-> 1. Go to [the configuration](/src/structures/utils/data/Configuration.ts#L18-L23)
+> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L18-L23)
 > 2. Replace the IDs with your IDs.
 
 > Example:
@@ -60,7 +60,7 @@ guildIds: [
 ---
 
 * Don't forget to change the channel ids.
-> 1. Go to [the configuration](/src/structures/utils/data/Configuration.ts#L39-L42)
+> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L39-L42)
 > 2. Replace the IDs with your IDs.
 
 ```js
@@ -73,7 +73,7 @@ channels: {
 ---
 
 * Don't forget to change the user ids.
-> 1. Go to [the configuration](/src/structures/utils/data/Configuration.ts#L15-L17)
+> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L18-L23)
 > 2. Replace the IDs with your IDs.
 
 ```js
@@ -104,4 +104,4 @@ pnpm dev
 
 ### 🔎 Looking for a lavalink node?
 > Stelle needs a [`Lavalink node`](https://lavalink.dev) to play music.<br/>
-> See [self-hosting a node](/LAVALINK.md) for more.
+> See [self-hosting a node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node) for more.
