@@ -9,3 +9,4 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-clie
 
 ## 📜 Table of Contents
 ### 📦 [Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
+### 📦 [Lavalink node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node)
