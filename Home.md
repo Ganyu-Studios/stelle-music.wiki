@@ -1,4 +1,4 @@
-![](https://i.imgur.com/wjLrEBU.png)
+![speedrun banner, don´t judge me](https://i.imgur.com/wjLrEBU.png)
 
 > Stelle is an open-source alternative to music bots, using [`seyfert`](seyfert.dev) as the heart.<br/>
 > So, in this wiki, we will *try* to teach you **how** to run the bot.
