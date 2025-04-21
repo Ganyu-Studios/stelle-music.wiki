@@ -1,11 +1,11 @@
 ![](https://i.imgur.com/wjLrEBU.png)
 
 > Stelle is an open-source alternative to music bots, using [`seyfert`](seyfert.dev) as the heart.<br/>
-> So, in this wiki, we will *try* to tell you **how** to run the bot.
+> So, in this wiki, we will *try* to teach you **how** to run the bot.
 
 TL;DR: Don't try to skip anything, it won't work buddy.
 
 Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-client`](https://github.com/Tomato6966/lavalink-client/) as a client to interact with lavalink.
 
 ## 📜 Table of Contents
-* Installation
+### 📦 [Installation](Ganyu-Studios/stelle-music/wiki/Installation)
