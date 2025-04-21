@@ -17,7 +17,7 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-clie
 
 > [!IMPORTANT]
 > If you are trying to run the bot, **PLEASE** make sure you follow the `Installation` section.<br/>
-> Since there's are some data used by me (the developer) to run the bot.
+> Since there's _some data_ used by me (the developer) to run the bot.
 
 ## 📜 Table of Contents
 * 📦 [Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
