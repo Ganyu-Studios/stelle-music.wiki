@@ -1,5 +1,3 @@
-## ⚙️ Lavalink Node
-
 * Trying to run a Lavalink? Here are a few brief steps.
 
 > [!IMPORTANT]
