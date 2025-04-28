@@ -84,7 +84,7 @@ developerIds: [
 ```
 
 ###  📋 Traspile and Run
-* Stelle is made in `typescript` but she can runs in `Javascript`.
+* Stelle is made in `typescript` but she can runs in `javascript`.
 
 Run the bot in `javascript`
 
