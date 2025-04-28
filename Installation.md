@@ -25,6 +25,7 @@ pnpm i
 
 ###  📋 Database
 * Stelle uses Prisma ORM to manage the database.
+* And also uses Redis as alternative cache.
 
 When prisma is installed the first time (or update prisma) prisma needs to generate the types to work.
 
