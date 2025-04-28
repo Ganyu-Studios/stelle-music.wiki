@@ -4,8 +4,7 @@
 
 ### 🔎 Q: I'm getting: `Error: 401: Unauthorized 0`
 ![Q](https://i.imgur.com/QnpxyTb.png)
-* a
-A: Make sure you filled the `.env` file with a valid discord token.
+* A: Make sure you filled the `.env` file with a valid discord token.
 
 ---
 
