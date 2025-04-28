@@ -14,8 +14,8 @@
 ###  📋 Lavalink node
 * Go to the Lavalink repository and download the [latest version](https://github.com/lavalink-devs/Lavalink/releases).
 1. Create a directory (For example: `my-node`).
-2. Go to your directory with cd. `cd my-node`
-3. Drop the `.jar` and the `application.yml`
+2. Go to your directory with `cd my-node`
+3. Drop the `.jar` and the `application.yml` under the same directory
 4. Start the node.
 
 You can use my example:
