@@ -1,25 +1,41 @@
 * Something is missing? Please let me know.
 
----
+## 📜 Common Questions:
+### 🔎 Q: Will there be a javascript version?
+* A: **No.** I'm not even considering it.
 
-### 🔎 Q: I'm getting: `Error: 401: Unauthorized 0`
+### 🔎 Q: Why not discord.js?
+* A: I stopped using it a long time ago and I don't plan to go back to it, as seyfert offers me more conveniences.
+
+### 🔎 Q: Can you help me?
+* A: Of course, just avoid being so heavy-handed when asking questions.
+
+## 📜 Common Errors:
+
+### 🔎 `Error: 401: Unauthorized 0`
 ![Q](https://i.imgur.com/QnpxyTb.png)
 * A: Make sure you filled the `.env` file with a valid discord token.
 
 ---
 
-### 🔎 Q: I'm getting: `Error: Missing Access 50001`
+### 🔎 `Error: Missing Access 50001`
 ![Q](https://i.imgur.com/pxEf72k.png)
 * A1: If you already changed the IDs in the config, please rebuild the code.
 * A2. Please check [`this`](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-configuration)
 ---
 
-### 🔎 Q: I'm getting the prisma error: `Error: P1013`
+### 🔎 `Prisma Error: P1013`
 ![Q](https://i.imgur.com/LzVyd0y.png)
 * A: Make sure you **followed** the example database url format. (or you can see it [here](https://www.prisma.io/docs/orm/overview/databases/mongodb#connection-details))
 
 ---
 
-### 🔎 Q: I'm getting the MongoDB error: `Server selection timeout: No available servers.`
+### 🔎 `MongoDB Server selection timeout: No available servers.`
 ![Q](https://i.imgur.com/X0QsqbJ.png)
 * A: You need to **WHITELIST** your IP in order to access your mongodb cluster.
+
+---
+
+### 🔎 `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" `
+![Q](https://i.imgur.com/Ri5iyNZ.png)
+* A: There is no current fix for this, so you need to [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-traspile-and-run) the code into javascript files.
