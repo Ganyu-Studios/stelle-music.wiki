@@ -36,6 +36,6 @@
 
 ---
 
-### 🔎 `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts" `
+### 🔎 `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts"`
 ![Q](https://i.imgur.com/Ri5iyNZ.png)
-* A: There is no current fix for this, so you need to [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-traspile-and-run) the code into javascript files.
+* A: There is no current fix (as far I know) for this, so you need to [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-traspile-and-run) the code into javascript files.
