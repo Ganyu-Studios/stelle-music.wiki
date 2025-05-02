@@ -46,7 +46,7 @@ const manager: WorkerManager = new WorkerManager({
 
 > Just remove the method and you should be fine.<br/>
 ![image](https://github.com/user-attachments/assets/af386208-aeab-4dd3-aa03-5857e94107e7)
-
+> You can move it into the `WorkerManager` options.
 </details>
 
 
@@ -57,7 +57,7 @@ const manager: WorkerManager = new WorkerManager({
 > Replace mentions of `client.gateway` with this:<br/>
 
 ![image](https://github.com/user-attachments/assets/0c8e60d1-ec02-4e00-924a-c6912415fafd)<br/>
-Replace `shardId` with, whatever is your shard id.
+> Replace `shardId` with... whatever is your shard.
 
 </details>
 
