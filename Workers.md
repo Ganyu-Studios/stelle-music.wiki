@@ -72,7 +72,7 @@ const manager: WorkerManager = new WorkerManager({
 
 </details>
 
-5. Environment variables
+6. Environment variables
 <details><summary>Click to show.</summary>
 <br/>
 
@@ -89,7 +89,7 @@ const manager: WorkerManager = new WorkerManager({
 
 </details>
 
-6. The start script (optional)
+7. The start script (optional)
 <details><summary>Click to show.</summary>
 <br/>
 
