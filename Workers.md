@@ -72,7 +72,24 @@ const manager: WorkerManager = new WorkerManager({
 
 </details>
 
-5. The start script (optional)
+5. Environment variables
+<details><summary>Click to show.</summary>
+<br/>
+
+
+> ## **Only follow this if you are getting one of this errors:**<br/>
+![image](https://github.com/user-attachments/assets/18c4b9c4-af24-4d2c-a26a-f75a80189424)<br/>
+![image](https://github.com/user-attachments/assets/76961bb0-624b-4f1c-9511-859843351f40)
+
+
+> Cut this line:<br/>
+![image](https://github.com/user-attachments/assets/3686c9fc-5d8a-4608-9dab-f9e7883f2d55)<br/>
+> And paste it into the `seyfert.config.mjs` at the top of the file, like this:<br/>
+![image](https://github.com/user-attachments/assets/6ddc98d4-44fb-41f8-be50-a60087100a19)
+
+</details>
+
+6. The start script (optional)
 <details><summary>Click to show.</summary>
 <br/>
 
