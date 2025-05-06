@@ -65,7 +65,7 @@ const manager: WorkerManager = new WorkerManager({
 <details><summary>Click to show.</summary>
 <br/>
 
-> At the moment, I didn't find a way to make it work (that's your work friend).<br/>
+> At the moment, I didn't find a way to make it work (that's your work, friend).<br/>
 > The desire to execute workers has limitations.<br/>
 ![image](https://github.com/user-attachments/assets/b98c56ad-0ddf-4afa-970d-25bd61b4e96d)<br/>
 > So... `¯\_(ツ)_/¯`
