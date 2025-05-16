@@ -1,5 +1,7 @@
 * Environment variables? What kind of weirdness is that?
 
+###  📋 Available Variables
+
 > [!NOTE]
 > The table will be updated as more variables are added.
 
