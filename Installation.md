@@ -21,7 +21,7 @@ pnpm i
 
 1. Copy the `.env.example` file. (located in the root of the project)
 2. Rename the file to: `.env`.
-3. Fill the required variables. ([available variables](https://github.com/Ganyu-Studios/stelle-music/blob/main/.env.example))
+3. Fill the required variables. ([available variables](https://github.com/Ganyu-Studios/stelle-music/wiki/Environments))
 
 ###  📋 Database
 * Stelle uses Prisma ORM to manage the database.
