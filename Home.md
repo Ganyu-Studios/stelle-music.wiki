@@ -7,7 +7,7 @@ TL;DR: Don't try to skip anything, it won't work buddy.
 
 Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-client`](https://github.com/Tomato6966/lavalink-client/) as a client to interact with lavalink.
 
-## ⚙️ Pre Requerisites
+## ⚙️ Prerequisites
 
 - [PNPM v9.15.0x](pnpm.io/installation)
 - [NodeJS v.22.11.0x](https://nodejs.org/en/download/prebuilt-installer)
