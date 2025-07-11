@@ -42,46 +42,92 @@ This also applies when you make changes in the [schema](https://github.com/Ganyu
 > You can learn more about the prisma url format [here](https://www.prisma.io/docs/orm/overview/databases/mongodb#connection-details)
 
 ###  📋 Configuration
-* Stelle has a configuration to save a specific data.
+* Stelle has a configuration to save a specific data, now you can create multiple files to store them!
 
-> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L18-L23)
-> 2. Replace the IDs with your IDs.
+> [!NOTE]
+> For now, **Stelle** only has **two** config types: `local` & `default` to load.
 
-> Example:
-```js
-guildIds: [
-    "123", // Example guild id
-    "456", // Another example guild id
-    ...
-];
+|        Name        |                Usage               |
+| :----------------: | :--------------------------------: |
+|   `local.config`   | Used as local config for the bot.  |
+|  `default.config`  | Used as default config of the bot. |
+
+The bot expects at least one of the two files, first start searching for `local.config` and after, `default.config`.<br/>
+So you need to create a local.config if you want to add your own data.<br/>
+
+1. First, go to: `/src/config/`
+2. Create a `loca.config` or you can use the `default.config`. (ending with **.ts**)
+3. Fill the required properties.
+
+**Example**:
+
+<details><summary>Click to show.</summary>
+<br/>
+
+```ts
+//
+// Imagine this is the local.config.ts file.
+//
+
+import { createConfig } from "#stelle/utils/data/configuration.js"; // Stelle now has a helper function to make the config creation easier.
+
+//
+// Exporting the config as default is important to ensure that the bot can obtain the properties.
+//
+// NOTE: These properties are example values, if you copy and pase it exactly, maybe you will get some erros.
+//       so, please be careful, and fill the required spaces.
+//
+export default createConfig({
+    defaultLocale: "en-US",
+    defaultPrefix: "stelle",
+    prefixes: ["st!"],
+    defaultSearchPlatform: "spotify",
+    defaultVolume: 100,
+    lyricsLines: 10,
+    disconnectTime: ms("30s"),
+    inviteLink:
+        "https://discord.com/oauth2/authorize?client_id=1241085977544359968&permissions=36793408&integration_type=0&scope=bot+applications.commands",
+    githubLink: "https://github.com/Ganyu-Studios/stelle-music", // <-- Replace with your bot invite
+    developerIds: [], // <-- Replace with an array of user ids
+    guildIds: [], // <-- Same here, replace with an array of guild ids
+    nodes: Sessions.resolve(
+        {
+            id: "SN #1", // <--- AKA Stelle Node
+            host: "localhost",
+            port: 2333,
+            authorization: "youshallnotpass",
+            secure: false,
+            retryAmount: 25,
+            retryDelay: ms("30s"),
+        },
+        // <--- Add more nodes here if you want...
+    ),
+    color: {
+        success: 0x8d86a8,
+        extra: 0xece8f1,
+    },
+    channels: {
+        guildsId: "the-id-was-here", // <-- Replace with your guilds logger channel.
+        errorsId: "the-id-wasn't-here", // <-- Replace with your errors logger channel.
+    },
+    permissions: {
+        stagePermissions: ["MuteMembers"],
+        voicePermissions: ["ViewChannel", "Connect", "Speak"],
+    },
+    sessions: {
+        enabled: true,
+        resumeTime: ms("1min"),
+        resumePlayers: true,
+    },
+    cache: {
+        size: 5,
+    },
+});
+
+
 ```
 
----
-
-* Don't forget to change the channel ids.
-> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L39-L42)
-> 2. Replace the IDs with your IDs.
-
-```js
-channels: {
-    guildsId: "1234", // Example channel id
-    errorsId: "45678", // Another example channel id
-}
-```
-
----
-
-* Don't forget to change the user ids.
-> 1. Go to [the configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L18-L23)
-> 2. Replace the IDs with your IDs.
-
-```js
-developerIds: [
-    "1234", // Example user id
-    "5678", // Another example user id
-    ...
-];
-```
+</details>
 
 ###  📋 Traspile and Run
 * Stelle is made in `typescript` but she can runs in `javascript`.
