@@ -56,7 +56,7 @@ The bot expects at least one of the two files, first start searching for `local.
 So you need to create a local.config if you want to add your own data.<br/>
 
 1. First, go to: `/src/config/`
-2. Create a `loca.config` or you can use the `default.config`. (ending with **.ts**)
+2. Create a `local.config` or you can use the `default.config` by default. (ending with **.ts**)
 3. Fill the required properties.
 
 **Example**:
