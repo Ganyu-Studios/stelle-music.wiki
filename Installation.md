@@ -121,6 +121,12 @@ export default createConfig({
     },
     cache: {
         size: 5,
+        expire: ms("5mins"),
+    },
+    deleter: {
+        onTrackEnd: false,
+        onTrackSkip: false,
+        onPlayerStop: false,
     },
 });
 
