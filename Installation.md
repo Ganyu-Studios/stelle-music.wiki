@@ -29,12 +29,12 @@ pnpm i
 
 When prisma is installed the first time (or update prisma) prisma needs to generate the types to work.
 
-1. Run `pnpm generate` to generate the types
+1. Run `pnpm db:generate` to generate the types
 
 This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma), you need to generate the new types.
 
 > [!NOTE]
-> You can execute also `pnpm prisma db push` to synchronize the database.<br/>
+> You can execute also `pnpm db:push` to synchronize the database.<br/>
 > This needs to be executed when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma) (It's not mandatory, but I recommend it.)
 
 > [!IMPORTANT]
