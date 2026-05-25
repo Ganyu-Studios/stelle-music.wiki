@@ -16,8 +16,7 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`lavalink-clie
 - [Redis](https://upstash.com) (You can create a _free*_ redis server)
 
 > [!IMPORTANT]
-> If you are trying to run the bot, **PLEASE** make sure you follow the `Installation` section.<br/>
-> Since there's _some data_ used by me (the developer) to run the bot.
+> If you are trying to run the bot, **PLEASE** make sure you follow the `Installation` section.
 
 ## 📜 Table of Contents
 * 📦 [Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
