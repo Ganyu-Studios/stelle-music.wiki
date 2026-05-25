@@ -1,3 +1,22 @@
+## [v3.8](https://github.com/Ganyu-Studios/stelle-music/releases/tag/v3.8) - 2025-07-10
+## What's Changed
+* Config loader by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/44
+* Relase by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/45
+
+
+**Full Changelog**: https://github.com/Ganyu-Studios/stelle-music/compare/v3.5...v3.8
+
+## [v3.5](https://github.com/Ganyu-Studios/stelle-music/releases/tag/v3.5) - 2025-05-31
+## What's Changed
+* refactor: streamline lyrics handling and cleanup unused code by @pryzmian in https://github.com/Ganyu-Studios/stelle-music/pull/39
+* The refactor is here! by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/40
+* nothing by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/41
+* ⚡ feat (release 🤖): Stelle v3.5 🎉 by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/42
+* Update package.json by @EvilG-MC in https://github.com/Ganyu-Studios/stelle-music/pull/43
+
+
+**Full Changelog**: https://github.com/Ganyu-Studios/stelle-music/compare/v3.4.1...v3.5
+
 ## [v3.4.1](https://github.com/Ganyu-Studios/stelle-music/releases/tag/v3.4.1) - 2025-01-06
 ### What's changed
 * Le pire c'est toi et moi by [@MARCROCK22](https://github.com/MARCROCK22) in [#36](https://github.com/Ganyu-Studios/stelle-music/pull/36)
