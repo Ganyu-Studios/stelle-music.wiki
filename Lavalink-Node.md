@@ -20,6 +20,7 @@
 
 You can use my example:
 
+> Just to be clear, I won't be updating this very often; it could break at any moment, and I'll update it whenever I can.
 - [`application.yml`](https://github.com/Ganyu-Studios/stelle-music/blob/main/assets/application.yml)
 - [`start scripts`](https://github.com/Ganyu-Studios/stelle-music/blob/main/assets/)
 
