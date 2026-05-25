@@ -10,6 +10,9 @@
 ### 🔎 Q: Can you help me?
 * A: Of course, just avoid being so heavy-handed when asking questions.
 
+### 🔎 Q: Bun? Deno?
+* A: I think you can use it, but don't expect zero errors, I will help you but as far I can.
+
 ---
 
 ## 📜 Common Errors:
