@@ -16,6 +16,10 @@
 ### 🔎 Q: Why?
 * A: I like making bots... I don't do it as often anymore, but I still enjoy making them.
 
+### 🔎 Q: How can I support you?
+* A: The `README.md` file includes a short [section](https://github.com/Ganyu-Studios/stelle-music#%EF%B8%8F-show-your-support) on how you can support me
+
+
 ---
 
 ## 📜 Common Errors:
