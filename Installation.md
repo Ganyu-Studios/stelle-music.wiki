@@ -52,7 +52,7 @@ This also applies when you make changes in the [schema](https://github.com/Ganyu
 |   `local.config`   | Used as local config for the bot.  |
 |  `default.config`  | Used as default config of the bot. |
 
-The bot expects at least one of the two files, first start searching for `local.config` and after, `default.config`.<br/>
+Stelle expects at least one of the two files, first start searching for `local.config`, If it isn't found, then `default.config` is used.<br/>
 So you need to create a local.config if you want to add your own data.<br/>
 
 1. First, go to: `/src/config/`
@@ -78,25 +78,34 @@ import { createConfig } from "#stelle/utils/data/configuration.js"; // Stelle no
 //       so, please be careful, and fill the required spaces.
 //
 export default createConfig({
-    defaultLocale: "en-US",
+    defaultLocale: Locale.EnglishUS,
     defaultPrefix: "stelle",
     prefixes: ["st!"],
-    defaultSearchPlatform: "spotify",
-    defaultVolume: 100,
+    defaultSearchSource: SearchSources.Spotify,
+    defaultVolume: 60,
     lyricsLines: 10,
     disconnectTime: ms("30s"),
-    presenceInterval: ms("25s"),
     inviteLink:
-        "https://discord.com/oauth2/authorize?client_id=1241085977544359968&permissions=36793408&integration_type=0&scope=bot+applications.commands",
-    githubLink: "https://github.com/Ganyu-Studios/stelle-music", // <-- Replace with your bot invite
+        "https://discord.com/oauth2/authorize?client_id=1241085977544359968&permissions=36793408&integration_type=0&scope=bot+applications.commands", // <-- Replace with your bot invite
+    githubLink: "https://github.com/Ganyu-Studios/stelle-music",
     developerIds: [], // <-- Replace with an array of user ids
     guildIds: [], // <-- Same here, replace with an array of guild ids
+    presenceInterval: ms("25s"),
     nodes: Sessions.resolve(
         {
             id: "SN #1", // <--- AKA Stelle Node
             host: "localhost",
             port: 2333,
-            authorization: "youshallnotpass",
+            password: "youshallnotpass",
+            secure: false,
+            retryAmount: 25,
+            retryDelay: ms("30s"),
+        },
+        {
+            id: "SN #2",
+            host: "localhost",
+            port: 2334,
+            password: "youshallnotpass",
             secure: false,
             retryAmount: 25,
             retryDelay: ms("30s"),
@@ -108,16 +117,16 @@ export default createConfig({
         extra: 0xece8f1,
     },
     channels: {
-        guildsId: "the-id-was-here", // <-- Replace with your guilds logger channel.
-        errorsId: "the-id-wasn't-here", // <-- Replace with your errors logger channel.
+        guildsId: "the-id-was-here", // <-- Guild logs channel,
+        errorsId: "the-id-wasn't-here", // <-- Errors logs channel.
     },
     permissions: {
-        stagePermissions: ["MuteMembers"],
-        voicePermissions: ["ViewChannel", "Connect", "Speak"],
+        stagePermissions: [PermissionFlagsBits.MuteMembers],
+        voicePermissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak],
     },
     sessions: {
         enabled: true,
-        resumeTime: ms("1min"),
+        resumeTime: 60,
         resumePlayers: true,
     },
     cache: {
@@ -129,9 +138,15 @@ export default createConfig({
         onTrackSkip: false,
         onPlayerStop: false,
     },
+    twentyfourseven: {
+        autoPause: true,
+        is247: false,
+    },
+    playlists: {
+        userLimit: 25,
+        trackLimit: 100,
+    },
 });
-
-
 ```
 
 </details>
@@ -151,8 +166,8 @@ Run the bot in `typescript`
 ```bash
 # Run it!
 pnpm dev
-
 ``` 
+This works thanks to the power of [tsx](npmjs.com/package/tsx)!
 
 ### 🔎 Looking for a lavalink node?
 > Stelle needs a [`Lavalink node`](https://lavalink.dev) to play music.<br/>
