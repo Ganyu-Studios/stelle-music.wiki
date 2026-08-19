@@ -28,4 +28,22 @@ You can use my example:
 *Or `sh start.sh` if you are on a ubuntu server*
 
 ### 📋 Using the node
-* Just, go to the [configuration](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/data/Configuration.ts#L24-L34) of Stelle and add the node to the list.
+* Go to your Stelle [config](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration) (`/src/config/`) and add the node to the `nodes` list.
+
+```ts
+nodes: Sessions.resolve(
+    {
+        id: "SN #1",
+        host: "localhost",
+        port: 2333,
+        password: "youshallnotpass",
+        secure: false,
+        retryAmount: 25,
+        retryDelay: ms("30s"),
+    },
+    // <--- Add more nodes here if you want...
+),
+```
+
+> [!NOTE]
+> Stelle talks to the node through [`hoshimi`](https://www.npmjs.com/package/hoshimi). Wrap your nodes in `Sessions.resolve(...)` so session resuming works.

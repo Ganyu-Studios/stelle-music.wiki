@@ -1,11 +1,11 @@
 * Trying to run Stelle? Here are a few brief steps.
-* Also make sure you have the minimum requirements.
+* Also make sure you meet the [prerequisites](https://github.com/Ganyu-Studios/stelle-music/wiki/Home#%EF%B8%8F-prerequisites).
 
 ###  📋 Clone the repo
 ```bash
 git clone https://github.com/Ganyu-Studios/stelle-music.git
 
-# Or if you want to get the latest (and experimental) features (not recommended), use:
+# Or if you want to get the latest (and experimental) features, use the dev branch:
 
 git clone https://github.com/Ganyu-Studios/stelle-music.git --branch dev
 ```
@@ -24,42 +24,45 @@ pnpm i
 3. Fill the required variables. ([available variables](https://github.com/Ganyu-Studios/stelle-music/wiki/Environments#-available-variables))
 
 ###  📋 Database
-* Stelle uses Prisma ORM to manage the database.
-* And also uses Redis as alternative cache.
+* Stelle uses Prisma ORM to manage the database (MongoDB).
+* And also uses Redis as the queue store and an alternative cache.
 
-When prisma is installed the first time (or update prisma) prisma needs to generate the types to work.
+When prisma is installed the first time (or updated), prisma needs to generate the types to work.
 
-1. Run `pnpm db:generate` to generate the types
+1. Run `pnpm db:generate` to generate the types.
 
-This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma), you need to generate the new types.
+This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) — you need to generate the new types.
 
 > [!NOTE]
-> You can execute also `pnpm db:push` to synchronize the database.<br/>
-> This needs to be executed when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma) (It's not mandatory, but I recommend it.)
+> You can also run `pnpm db:push` to synchronize the database, or `pnpm db` to do both (`push` + `generate`).<br/>
+> Run it when you change the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) (not mandatory, but recommended).
 
 > [!IMPORTANT]
 > You need to follow the `DATABASE_URL` example url format.<br/>
 > You can learn more about the prisma url format [here](https://www.prisma.io/docs/orm/overview/databases/mongodb#connection-details)
 
 ###  📋 Configuration
-* Stelle has a configuration to save a specific data, now you can create multiple files to store them!
+* Stelle stores its (non-secret) settings in a config file. You can create multiple files to store them!
 
 > [!NOTE]
-> For now, **Stelle** only has **two** config types: `local` & `default` to load.
+> **Stelle** loads **two** config types: `local` & `default`.
 
 |        Name        |                Usage               |
 | :----------------: | :--------------------------------: |
-|   `local.config`   | Used as local config for the bot.  |
-|  `default.config`  | Used as default config of the bot. |
+|   `local.config`   | Your own config (git-ignored).     |
+|  `default.config`  | The default config of the bot.     |
 
-Stelle expects at least one of the two files, first start searching for `local.config`, If it isn't found, then `default.config` is used.<br/>
-So you need to create a local.config if you want to add your own data.<br/>
+Stelle expects at least one of the two files. It first searches for `local.config`; if it isn't found, `default.config` is used.<br/>
+So create a `local.config` if you want to add your own data without touching the tracked `default.config`.
 
-1. First, go to: `/src/config/`
-2. Create a `local.config` or you can use the `default.config` by default. (ending with **.ts**)
+1. Go to: `/src/config/`
+2. Create a `local.config.ts` (or just edit `default.config.ts`).
 3. Fill the required properties.
 
-**Example**:
+> [!TIP]
+> Every field is documented in the [Configuration](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration) page.
+
+**Example** (`local.config.ts`):
 
 <details><summary>Click to show.</summary>
 <br/>
@@ -68,14 +71,18 @@ So you need to create a local.config if you want to add your own data.<br/>
 //
 // Imagine this is the local.config.ts file.
 //
+// NOTE: These are example values. If you copy and paste them verbatim you'll likely
+//       get errors, so please be careful and fill in the required spaces.
+//
 
-import { createConfig } from "#stelle/utils/data/configuration.js"; // Stelle now has a helper function to make the config creation easier.
+import { SearchSources } from "hoshimi";
+import { Locale, PermissionFlagsBits } from "seyfert/lib/types/index.js";
+import { createConfig } from "#stelle/utils/data/configuration.js";
+import { ms } from "#stelle/utils/functions/internal/time.js";
+import { Sessions } from "#stelle/utils/manager/sessions.js";
 
 //
-// Exporting the config as default is important to ensure that the bot can obtain the properties.
-//
-// NOTE: These properties are example values, if you copy and pase it exactly, maybe you will get some erros.
-//       so, please be careful, and fill the required spaces.
+// Exporting the config as default is important so the bot can obtain the properties.
 //
 export default createConfig({
     defaultLocale: Locale.EnglishUS,
@@ -101,15 +108,6 @@ export default createConfig({
             retryAmount: 25,
             retryDelay: ms("30s"),
         },
-        {
-            id: "SN #2",
-            host: "localhost",
-            port: 2334,
-            password: "youshallnotpass",
-            secure: false,
-            retryAmount: 25,
-            retryDelay: ms("30s"),
-        },
         // <--- Add more nodes here if you want...
     ),
     color: {
@@ -117,8 +115,8 @@ export default createConfig({
         extra: 0xece8f1,
     },
     channels: {
-        guildsId: "the-id-was-here", // <-- Guild logs channel,
-        errorsId: "the-id-wasn't-here", // <-- Errors logs channel.
+        guildsId: "the-id-was-here", // <-- Guild logs channel
+        errorsId: "the-id-wasn't-here", // <-- Errors logs channel
     },
     permissions: {
         stagePermissions: [PermissionFlagsBits.MuteMembers],
@@ -133,6 +131,11 @@ export default createConfig({
         size: 5,
         expire: ms("5mins"),
     },
+    images: {
+        enabled: true,
+        ttl: ms("24h"),
+        maxEntries: 100,
+    },
     deleter: {
         onTrackEnd: false,
         onTrackSkip: false,
@@ -141,33 +144,43 @@ export default createConfig({
     twentyfourseven: {
         autoPause: true,
         is247: false,
+        autoReconnect: true,
     },
     playlists: {
         userLimit: 25,
         trackLimit: 100,
+    },
+    quiz: {
+        // <-- Playlist/track URLs or plain search queries; replace with your own quiz pool.
+        sources: ["https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"],
+        rounds: 10,
+        snippet: ms("30s"),
     },
 });
 ```
 
 </details>
 
-###  📋 Traspile and Run
-* Stelle is made in `typescript` but she can runs in `javascript`.
+###  📋 Transpile and Run
+* Stelle is written in `typescript` but it can run in `javascript`.
 
-Run the bot in `javascript`
+Run the bot in `javascript`:
 
 ```bash
-pnpm clean # Will re-create the dist folder
-pnpm start # Will start the bot
+pnpm clean # Re-creates the dist folder (build)
+pnpm start # Starts the bot from dist
 ```
 
-Run the bot in `typescript`
+Run the bot in `typescript`:
 
 ```bash
-# Run it!
 pnpm dev
-``` 
-This works thanks to the power of [tsx](npmjs.com/package/tsx)!
+```
+
+This works thanks to the power of [tsx](https://www.npmjs.com/package/tsx)!
+
+> [!TIP]
+> Pass `--debug` to get verbose logs (e.g. `pnpm dev` already includes it; for `pnpm start` use `node ./dist/index.js --debug`).
 
 ### 🔎 Looking for a lavalink node?
 > Stelle needs a [`Lavalink node`](https://lavalink.dev) to play music.<br/>

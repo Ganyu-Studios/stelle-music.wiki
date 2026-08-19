@@ -11,7 +11,7 @@ This client type does the sharding automatically depending on the servers, but I
 > If you are trying to change the client type, **PLEASE** make sure you follow the [`Guide`](https://www.seyfert.dev/guide/recipes/sharding#managing-shards) section.
 
 ### 📜 Usage
-1. Go to the [`Stelle.ts`](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/client/Stelle.ts#L24) class and change `Client` to `WorkerClient`.
+1. Go to the [`Stelle.ts`](https://github.com/Ganyu-Studios/stelle-music/blob/dev/src/structures/classes/client/Stelle.ts) class and change `Client` to `WorkerClient`.
 2. Go to `/src/` and create a file named (for example) `manager.ts`.
 <details><summary>Click to show.</summary>
 <br/>
@@ -61,7 +61,7 @@ const manager: WorkerManager = new WorkerManager({
 
 </details>
 
-5. Locate the file [`presence.ts`](https://github.com/Ganyu-Studios/stelle-music/blob/main/src/structures/utils/functions/presence.ts) and delete it.
+5. Locate the file [`presence.ts`](https://github.com/Ganyu-Studios/stelle-music/blob/dev/src/structures/utils/functions/internal/presence.ts) and delete it.
 <details><summary>Click to show.</summary>
 <br/>
 
