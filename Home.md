@@ -26,6 +26,7 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`hoshimi`](htt
 
 **Getting started**
 * 📦 [Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
+* 🐳 [Docker](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker)
 * 📦 [Environment Variables](https://github.com/Ganyu-Studios/stelle-music/wiki/Environments)
 * 📦 [Configuration](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration)
 * 📦 [Lavalink node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node)

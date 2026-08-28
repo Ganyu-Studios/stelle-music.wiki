@@ -4,6 +4,7 @@
 
 **Getting started**
 - [📦 Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
+- [🐳 Docker](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker)
 - [🔑 Environment Variables](https://github.com/Ganyu-Studios/stelle-music/wiki/Environments)
 - [🎛️ Configuration](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration)
 - [🎧 Lavalink Node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node)

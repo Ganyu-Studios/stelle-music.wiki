@@ -1,6 +1,9 @@
 * Trying to run Stelle? Here are a few brief steps.
 * Also make sure you meet the [prerequisites](https://github.com/Ganyu-Studios/stelle-music/wiki/Home#%EF%B8%8F-prerequisites).
 
+> [!TIP]
+> Prefer containers? There's a one-command [Docker](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker) setup that bundles MongoDB and Redis for you.
+
 ###  📋 Clone the repo
 ```bash
 git clone https://github.com/Ganyu-Studios/stelle-music.git
