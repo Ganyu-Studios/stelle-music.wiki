@@ -43,4 +43,4 @@
 
 ### 🔎 `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts"`
 ![Q](https://i.imgur.com/Ri5iyNZ.png)
-* A: You're running the `.ts` source with plain `node`. Either run it in TypeScript with `pnpm dev` (which uses [`tsx`](https://www.npmjs.com/package/tsx)), or [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-transpile-and-run) it to JavaScript first with `pnpm clean` and run `pnpm start`.
+* A: You're running the `.ts` source with plain `node`. Either run it in TypeScript with `pnpm dev` (which uses [`tsx`](https://www.npmjs.com/package/tsx)), or [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-transpile-and-run) it to JavaScript first with `pnpm run rebuild` and run `pnpm start`.

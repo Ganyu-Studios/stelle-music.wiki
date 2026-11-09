@@ -5,9 +5,9 @@
 
 | Script | What it does |
 | :--- | :--- |
-| `pnpm dev` | Run from source with `tsx` (includes `--debug`). |
+| `pnpm dev` | Run from source with `tsx` (includes `--debug --dev`). |
 | `pnpm build` | Type-check + emit to `dist/` (`tsconfig.build.json`). |
-| `pnpm clean` | Wipe and rebuild `dist/`. |
+| `pnpm run rebuild` | Wipe `dist/` and build again. Needs `run`: plain `pnpm rebuild` is pnpm's built-in command for native dependencies. |
 | `pnpm start` | Run the built bot from `dist/`. |
 | `pnpm typecheck` | `tsc --noEmit`, no output. |
 | `pnpm test` | Run the `node:test` suite via `tsx`. |
@@ -18,7 +18,7 @@
 | `pnpm db` | `db:push` then `db:generate`. |
 
 > [!NOTE]
-> `husky` + `lint-staged` run Biome on staged `*.ts` / `*.json` files on commit.
+> The `husky` pre-commit hook runs `pnpm typecheck`, then `lint-staged` runs `pnpm format` (Biome) when `*.ts` / `*.json` files are staged. A type error blocks the commit.
 
 ## 🗂️ Project structure
 
@@ -55,9 +55,16 @@ Stelle wraps hoshimi's events with `createLavalinkEvent(...)` under `src/lavalin
 
 `Prisma` (client generated to `src/generated/prisma`) over `MongoDB`, accessed through controllers on `client.database.*` (e.g. `client.database.playlist`). `Redis` backs the queue store. After editing `prisma/schema.prisma`, run `pnpm db`.
 
+Controllers read through a cache first (`src/structures/classes/modules/Cache.ts`): one collection per record type (`locales`, `prefixes`, `players`, `requests`, `playlists`), each backed by a `CacheAdapter`. The backend is picked by the `cache.adapter` config, built-in or custom (see [Configuration → cache](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration#%EF%B8%8F-cache)).
+
+> [!IMPORTANT]
+> Write cache entries only through the collection's `set`. Backends that serialize (Redis) return a fresh copy on every `get`, so mutating a cached value never reaches the store.
+
 ## ✅ Tests
 
 Tests use the built-in `node:test` runner through `tsx` and live in `tests/*.test.ts`. Run them with `pnpm test`.
+
+Shared helpers live in `tests/helpers/`. `cacheAdapterContract(name, factory)` (`tests/helpers/cache-adapter-contract.ts`) registers the `CacheAdapter` contract tests for a backend; the memory and Redis adapters run it, and a custom adapter should too.
 
 ## 🎨 Formatting
 

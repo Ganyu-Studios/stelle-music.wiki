@@ -124,14 +124,17 @@ export default createConfig({
     permissions: {
         stagePermissions: [PermissionFlagsBits.MuteMembers],
         voicePermissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak],
+        textPermissions: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.EmbedLinks],
     },
     sessions: {
         enabled: true,
         resumeTime: 60,
         resumePlayers: true,
+        maxResumeAge: ms("2d"),
     },
     cache: {
-        size: 5,
+        adapter: "memory", // <-- "memory", "redis" or a custom adapter factory (see Configuration → cache)
+        limit: 5,
         expire: ms("5mins"),
     },
     images: {
@@ -170,7 +173,7 @@ export default createConfig({
 Run the bot in `javascript`:
 
 ```bash
-pnpm clean # Re-creates the dist folder (build)
+pnpm run rebuild # Wipes and re-creates the dist folder (build)
 pnpm start # Starts the bot from dist
 ```
 

@@ -42,6 +42,7 @@
 | :--- | :--- | :--- | :--- |
 | `voicePermissions` | `PermissionStrings` | `ViewChannel`, `Connect`, `Speak` | Permissions required in a voice channel. |
 | `stagePermissions` | `PermissionStrings` | `MuteMembers` | Permissions required in a stage channel. |
+| `textPermissions` | `PermissionStrings` | `ViewChannel`, `SendMessages`, `EmbedLinks` | Permissions required in a text channel. |
 
 ## ♻️ `sessions`
 
@@ -52,13 +53,60 @@ Node session resuming: lets players survive a bot/node restart.
 | `enabled` | `boolean` | `true` | Enable node session resuming. |
 | `resumeTime` | `number` (s) | `60` | How long the node keeps the session alive after a disconnect. |
 | `resumePlayers` | `boolean` | `true` | Restore players on reconnect. |
+| `maxResumeAge` | `number` (ms) | `ms("2d")` | Max age of a persisted session to still be restored on a cold start. Older sessions are pruned instead of reconnected. |
 
 ## 🗄️ `cache`
 
+Cache in front of the database (guild locale, prefix, player and request-channel config, and playlists), so frequent reads don't hit MongoDB every time.
+
 | Field | Type | Default | Usage |
 | :--- | :--- | :--- | :--- |
-| `size` | `number` | `5` | Max messages kept in the in-memory cache. |
-| `expire` | `number` (ms) | `ms("5mins")` | Message cache TTL. |
+| `adapter` | `"memory"` \| `"redis"` \| `CacheAdapterFactory` | `"memory"` | The cache backend (see below). |
+| `limit` | `number` | `5` | Max entries per cache collection (e.g. how many guilds' configs are kept). |
+| `expire` | `number` (ms) | `ms("5mins")` | How long an entry stays cached. |
+
+- **`"memory"`** keeps entries in the bot process. Its expiry is sliding: reading an entry keeps it cached.
+- **`"redis"`** uses the Redis connection already configured for the bot, under the `stellecache:` key namespace. Its expiry is a fixed TTL and `limit` doesn't apply.
+
+> [!NOTE]
+> The backend is created when the bot starts: switching `adapter` takes a restart, a config reload won't swap it.
+
+### 🔌 Custom adapter
+
+Implement the `CacheAdapter` interface (`src/structures/classes/modules/adapters/CacheAdapter.ts`) and set `adapter` to a factory. It's called once per cache collection, with that collection's options (`limit`, `expire`, `namespace`) and the client, so it can reuse the bot's connections (e.g. `client.redis`):
+
+```ts
+cache: {
+    adapter: <T>(options, client) => new MyCacheAdapter<T>(options, client),
+    limit: 5,
+    expire: ms("5mins"),
+},
+```
+
+> [!IMPORTANT]
+> Keep the factory generic (`<T>`), so every collection keeps its own value type.
+
+An adapter must:
+
+- Keep `undefined` (not cached) and `null` (cached as "known absent") apart.
+- Persist values only through `set`: never rely on mutating a value returned by `get`.
+- Return values as they were stored, non-JSON types such as `Date` included.
+- Keep each collection isolated by its `namespace`: `clear` only removes that collection's keys.
+
+Validate it with the shared contract suite, the same one the built-in adapters run:
+
+```ts
+// tests/my-adapter.test.ts
+import { cacheAdapterContract } from "./helpers/cache-adapter-contract.js";
+
+// If your adapter needs the client, pass a test double: every adapter the factory creates must share one store.
+const client = { redis: fakeRedis().redis } as never;
+
+cacheAdapterContract("my adapter", <T>(options) => new MyCacheAdapter<T>(options, client));
+```
+
+> [!TIP]
+> `tests/cache.test.ts` has a `fakeRedis()` stand-in you can copy for Redis-based adapters.
 
 ## 🖼️ `images`
 
