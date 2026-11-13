@@ -16,8 +16,11 @@ git clone https://github.com/Ganyu-Studios/stelle-music.git --branch dev
 ###  📋 Install Dependencies
 ```bash
 cd stelle-music
-pnpm i
+bun install
 ```
+
+> [!NOTE]
+> `bunfig.toml` only installs versions published at least a day ago (a supply-chain cooldown), except for `hoshimi` and `seyfert` dev builds.
 
 ###  📋 Environment Variables
 * Stelle needs some environment variables to work.
@@ -32,12 +35,12 @@ pnpm i
 
 When prisma is installed the first time (or updated), prisma needs to generate the types to work.
 
-1. Run `pnpm db:generate` to generate the types.
+1. Run `bun run db:generate` to generate the types.
 
 This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) — you need to generate the new types.
 
 > [!NOTE]
-> You can also run `pnpm db:push` to synchronize the database, or `pnpm db` to do both (`push` + `generate`).<br/>
+> You can also run `bun run db:push` to synchronize the database, or `bun run db` to do both (`push` + `generate`).<br/>
 > Run it when you change the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) (not mandatory, but recommended).
 
 > [!IMPORTANT]
@@ -167,26 +170,19 @@ export default createConfig({
 
 </details>
 
-###  📋 Transpile and Run
-* Stelle is written in `typescript` but it can run in `javascript`.
-
-Run the bot in `javascript`:
+###  📋 Run
+* Stelle is written in `typescript` and Bun runs it directly: there is no build step and no `dist/` folder.
 
 ```bash
-pnpm run rebuild # Wipes and re-creates the dist folder (build)
-pnpm start # Starts the bot from dist
+bun run start # Starts the bot
+bun run dev   # Starts the bot with --debug --dev
 ```
 
-Run the bot in `typescript`:
-
-```bash
-pnpm dev
-```
-
-This works thanks to the power of [tsx](https://www.npmjs.com/package/tsx)!
+- `--debug` enables verbose logs. To add it to a plain start, run `bun src/index.ts --debug`.
+- `--dev` is dev mode: the queues are stored under a separate `internal` namespace, and errors are logged instead of being sent to the error webhook.
 
 > [!TIP]
-> Pass `--debug` to get verbose logs (e.g. `pnpm dev` already includes it; for `pnpm start` use `node ./dist/index.js --debug`).
+> To keep it running with [PM2](https://pm2.keymetrics.io), use the bundled `ecosystem.config.json` (it runs `src/index.ts` with the `bun` interpreter): `pm2 start ecosystem.config.json`.
 
 ### 🔎 Looking for a lavalink node?
 > Stelle needs a [`Lavalink node`](https://lavalink.dev) to play music.<br/>

@@ -9,8 +9,7 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`hoshimi`](htt
 
 ## ⚙️ Prerequisites
 
-- [PNPM v10.7.0+](https://pnpm.io/installation) (the repo pins `pnpm@11`)
-- [NodeJS v22.11.0+](https://nodejs.org/en/download/prebuilt-installer)
+- [Bun v1.4.4+](https://bun.sh/docs/installation) (runtime and package manager)
 - [MongoDB Database](https://www.mongodb.com/) (you can create a _free*_ cluster)
 - [Redis](https://upstash.com) (you can create a _free*_ server)
 - A [Lavalink node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node) (self-hosted or public)
@@ -51,5 +50,5 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`hoshimi`](htt
 | [`hoshimi`](https://www.npmjs.com/package/hoshimi) | The Lavalink client that talks to the audio node(s). |
 | [`Prisma`](https://www.prisma.io) + `MongoDB` | ORM and database (playlists, prefixes, locales, player settings). |
 | `Redis` | Queue store and secondary cache. |
-| [`TypeScript`](https://www.typescriptlang.org) + [`tsx`](https://www.npmjs.com/package/tsx) | Language and the runtime used for `pnpm dev`. |
+| [`TypeScript`](https://www.typescriptlang.org) + [`Bun`](https://bun.sh) | The language, and the runtime that runs it directly (no build step). Bun also provides the Redis client and the test runner. |
 | [`Biome`](https://biomejs.dev) | Linter and formatter. |

@@ -30,7 +30,7 @@
 
 ### 🔎 `Error: Missing Access 50001`
 ![Q](https://i.imgur.com/pxEf72k.png)
-* A1: If you already changed the IDs in the config, please rebuild the code.
+* A1: If you already changed the IDs in the config, restart the bot so it loads them (there's no build step; on [Docker](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker), rebuild the image with `docker compose up -d --build`).
 * A2. Please check [`this`](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-configuration)
 
 ### 🔎 `Prisma Error: P1013`
@@ -43,4 +43,4 @@
 
 ### 🔎 `TypeError [ERR_UNKNOWN_FILE_EXTENSION]: Unknown file extension ".ts"`
 ![Q](https://i.imgur.com/Ri5iyNZ.png)
-* A: You're running the `.ts` source with plain `node`. Either run it in TypeScript with `pnpm dev` (which uses [`tsx`](https://www.npmjs.com/package/tsx)), or [build](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-transpile-and-run) it to JavaScript first with `pnpm run rebuild` and run `pnpm start`.
+* A: You're running the `.ts` source with plain `node`. Stelle runs on [Bun](https://bun.sh), which runs TypeScript directly: start it with `bun run start` (or `bun run dev`), see [Installation → Run](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation#-run).

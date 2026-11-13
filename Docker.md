@@ -75,11 +75,11 @@ docker compose up -d --build
 
 - **MongoDB replica set** — Prisma requires MongoDB to run as a replica set. The `mongo` service starts with `--replSet rs0` and a healthcheck initiates the set on first run.
 - **Data persistence** — sessions (24/7, resume), rendered banners, and the databases live in named volumes (`stelle-cache`, `stelle-logs`, `mongo-data`, `redis-data`), so they survive restarts. Named volumes (not bind mounts) also let the non-root bot user write to them.
-- **Multi-stage build** — dependencies are installed and the app is compiled in a builder stage; the final image only ships the compiled `dist/`, production `node_modules`, `assets/` (banner fonts), and the Prisma query engine.
+- **Multi-stage build** — on `oven/bun` images. The builder stage installs the dependencies and generates the Prisma client; there's no compile step, since Bun runs the TypeScript sources directly. The final image only ships `src/` (with the generated Prisma client), production `node_modules`, `assets/` (banner fonts), and `tsconfig.json`, whose `paths` are how Bun resolves the `#stelle/*` imports.
 - **Non-root** — the bot runs as an unprivileged user.
 
 > [!NOTE]
-> MongoDB works out of the box, but the `@unique` indexes are only created by `prisma db push`. If you want them enforced, run `pnpm db:push` once against your `DATABASE_URL` (optional for a personal bot).
+> MongoDB works out of the box, but the `@unique` indexes are only created by `prisma db push`. If you want them enforced, run `bun run db:push` once against your `DATABASE_URL` (optional for a personal bot).
 
 ## 🩺 Troubleshooting
 
