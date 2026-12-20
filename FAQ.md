@@ -10,8 +10,8 @@
 ### 🔎 Q: Can you help me?
 * A: Of course, just avoid being so heavy-handed when asking questions.
 
-### 🔎 Q: Bun? Deno?
-* A: I think you can use it, but don't expect zero errors, I will help you, but as far I can.
+### 🔎 Q: Node.js? Deno?
+* A: Stelle runs on [Bun](https://bun.sh) only since v4.0: it uses Bun's own Redis client and runs the TypeScript sources directly.
 
 ### 🔎 Q: Why?
 * A: I like making bots... I don't do it as often anymore, but I still enjoy making them.

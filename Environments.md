@@ -16,4 +16,4 @@ Here is a list of the variables that Stelle owns or may own:
 |   `REDIS_PORT`   |     `Yes`     |    `number`   |          ^                        |
 | `REDIS_PASSWORD` |     `Yes`     |    `string`   |          ^                        |
 | `REDIS_USERNAME` |     `No`      |    `string`   |          ^                        |
-|  `REDIS_SECURE`  |     `No`      |    `boolean`  |          ^                        |
+|  `REDIS_SECURE`  |     `No`      |    `boolean`  | Use TLS for redis. Default: `true`. |

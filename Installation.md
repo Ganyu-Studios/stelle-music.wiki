@@ -8,7 +8,7 @@
 ```bash
 git clone https://github.com/Ganyu-Studios/stelle-music.git
 
-# Or if you want to get the latest (and experimental) features, use the dev branch:
+# Or if you want to try what's coming next (it can be unstable), use the dev branch:
 
 git clone https://github.com/Ganyu-Studios/stelle-music.git --branch dev
 ```
@@ -37,11 +37,11 @@ When prisma is installed the first time (or updated), prisma needs to generate t
 
 1. Run `bun run db:generate` to generate the types.
 
-This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) — you need to generate the new types.
+This also applies when you make changes in the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma) — you need to generate the new types.
 
 > [!NOTE]
 > You can also run `bun run db:push` to synchronize the database, or `bun run db` to do both (`push` + `generate`).<br/>
-> Run it when you change the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/dev/prisma/schema.prisma) (not mandatory, but recommended).
+> Run it when you change the [schema](https://github.com/Ganyu-Studios/stelle-music/blob/main/prisma/schema.prisma) (not mandatory, but recommended).
 
 > [!IMPORTANT]
 > You need to follow the `DATABASE_URL` example url format.<br/>
@@ -82,7 +82,7 @@ So create a `local.config` if you want to add your own data without touching the
 //
 
 import { SearchSources } from "hoshimi";
-import { Locale, PermissionFlagsBits } from "seyfert/lib/types/index.js";
+import { Locale, PermissionFlagsBits } from "seyfert";
 import { createConfig } from "#stelle/utils/data/configuration.js";
 import { ms } from "#stelle/utils/functions/internal/time.js";
 import { Sessions } from "#stelle/utils/manager/sessions.js";

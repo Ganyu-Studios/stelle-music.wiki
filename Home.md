@@ -19,13 +19,14 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`hoshimi`](htt
 > If you are trying to run the bot, **PLEASE** make sure you follow the `Installation` section.
 
 > [!NOTE]
-> The `dev` branch is where the latest (and sometimes experimental) features live. This wiki tracks it.
+> This wiki covers **v4.0**, the stable release on `main`. Coming from v3.8? Follow the [upgrade guide](https://github.com/Ganyu-Studios/stelle-music/wiki/Upgrading).
 
 ## 📜 Table of Contents
 
 **Getting started**
 * 📦 [Installation](https://github.com/Ganyu-Studios/stelle-music/wiki/Installation)
 * 🐳 [Docker](https://github.com/Ganyu-Studios/stelle-music/wiki/Docker)
+* 📦 [Upgrading from v3.8](https://github.com/Ganyu-Studios/stelle-music/wiki/Upgrading)
 * 📦 [Environment Variables](https://github.com/Ganyu-Studios/stelle-music/wiki/Environments)
 * 📦 [Configuration](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration)
 * 📦 [Lavalink node](https://github.com/Ganyu-Studios/stelle-music/wiki/Lavalink-Node)
@@ -51,4 +52,4 @@ Stelle uses [`lavalink`](https://lavalink.dev) to play audio and [`hoshimi`](htt
 | [`Prisma`](https://www.prisma.io) + `MongoDB` | ORM and database (playlists, prefixes, locales, player settings). |
 | `Redis` | Queue store and secondary cache. |
 | [`TypeScript`](https://www.typescriptlang.org) + [`Bun`](https://bun.sh) | The language, and the runtime that runs it directly (no build step). Bun also provides the Redis client and the test runner. |
-| [`Biome`](https://biomejs.dev) | Linter and formatter. |
+| [`veslint`](https://www.npmjs.com/package/@marcrock22/veslint) + [`oxfmt`](https://www.npmjs.com/package/oxfmt) | Linter and formatter. |

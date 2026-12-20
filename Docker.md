@@ -8,7 +8,7 @@
 
 ## 📋 1. Configure the bot
 
-Docker only provides the **secrets and the databases** via environment variables. Everything else (your Lavalink node, channel ids, developer ids, colors…) still lives in the [config](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration) file, which is **compiled into the image at build time**.
+Docker only provides the **secrets and the databases** via environment variables. Everything else (your Lavalink node, channel ids, developer ids, colors…) still lives in the [config](https://github.com/Ganyu-Studios/stelle-music/wiki/Configuration) file, which is **copied into the image at build time**.
 
 1. Create/edit your `local.config.ts` (or `default.config.ts`) in `/src/config/` as usual.
 2. Set your Lavalink `nodes` there.

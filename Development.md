@@ -9,14 +9,14 @@
 | `bun run dev` | Same, with `--debug --dev`. |
 | `bun run typecheck` | `tsc --noEmit`, no output. |
 | `bun run test` | Run the test suite in `tests/` with Bun's test runner. |
-| `bun run lint` | Biome lint (with `--write`). |
-| `bun run format` | Biome check + format (with `--write`). |
+| `bun run lint` | Lint `src` and `tests` with veslint. `bun run lint:fix` applies its fixes. |
+| `bun run format` | Format the project with oxfmt. `bun run format:check` only reports. |
 | `bun run db:generate` | Generate the Prisma client. |
 | `bun run db:push` | Push the Prisma schema to the database. |
 | `bun run db` | `db:push` then `db:generate`. |
 
 > [!NOTE]
-> The `husky` pre-commit hook runs `bun run typecheck`, then `bunx lint-staged` runs `bun run format` (Biome) when `*.ts` / `*.json` files are staged. A type error blocks the commit.
+> The `husky` pre-commit hook runs `bun run typecheck`, then `bunx lint-staged` runs `veslint --fix` on the staged TypeScript files of `src` and `tests`, and `oxfmt` on the staged JS, TS and JSON files. A type error, or a lint error it can't fix, blocks the commit.
 
 ## 📦 Dependencies
 
@@ -70,11 +70,14 @@ Tests live in `tests/*.test.ts` and run on Bun's test runner with `bun run test`
 
 Shared helpers live in `tests/helpers/`. `cacheAdapterContract(name, factory)` (`tests/helpers/cache-adapter-contract.ts`) registers the `CacheAdapter` contract tests for a backend; the memory and Redis adapters run it, and a custom adapter should too.
 
-## 🎨 Formatting
+## 🎨 Lint & format
 
-[Biome](https://biomejs.dev) is the linter/formatter (config in `biome.json`). Run `bun run format` before committing (the pre-commit hook also does this on staged files).
+- [`veslint`](https://www.npmjs.com/package/@marcrock22/veslint) is the linter (config in `veslint.config.json`).
+- [`oxfmt`](https://www.npmjs.com/package/oxfmt) is the formatter (config in `.oxfmtrc.json`): it owns the layout and the import order.
+
+The pre-commit hook runs both on the staged files. See [CONTRIBUTING](https://github.com/Ganyu-Studios/stelle-music/blob/main/CONTRIBUTING.md) for more.
 
 ## 🌿 Branches
 
-- `main` — stable.
-- `dev` — latest features (this wiki tracks it). PRs target `dev`.
+- `main` — stable (this wiki tracks it).
+- `dev` — where the next features land. PRs target `dev`.
